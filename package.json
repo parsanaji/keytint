@@ -1,0 +1,26 @@
+{
+  "name": "keytint",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Change the lighting, keys and macros of a ZUOYA GMK67 V2 keyboard from your browser",
+  "scripts": {
+    "test": "node --test \"tests/*.test.js\"",
+    "start": "node serve.mjs",
+    "check:device": "node scripts/check-device.mjs",
+    "build": "node scripts/build.mjs",
+    "deploy": "npm run build && npx wrangler pages deploy dist --project-name keytint --branch main"
+  },
+  "devDependencies": {
+    "node-hid": "^3.5.0"
+  },
+  "license": "MIT",
+  "homepage": "https://keytint.parsanaji.com",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/parsanaji/keytint.git"
+  },
+  "engines": {
+    "node": ">=24"
+  }
+}

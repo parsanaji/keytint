@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.wrangler/
+.env
+.remember/
+.superpowers/
+*.log
+gmk67-backup-*.json

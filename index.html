@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>KeyTint: keyboard lights, keys and macros</title>
+  <meta name="description" content="Change the lighting, keys and macros of a ZUOYA GMK67 V2 keyboard from your browser. No install, no account.">
+  <meta name="theme-color" content="#0e1014">
+  <meta property="og:title" content="KeyTint">
+  <meta property="og:description" content="Change your keyboard's lights, keys and macros from a web page.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://keytint.parsanaji.com/">
+  <meta property="og:image" content="https://keytint.parsanaji.com/assets/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <img class="brand-mark" src="assets/icon.svg" width="36" height="36" alt="">
+      <div>
+        <h1>KeyTint</h1>
+        <p id="device-line" class="muted">ZUOYA GMK67 V2</p>
+      </div>
+    </div>
+    <div class="conn">
+      <div id="backup-actions" class="backup-actions" hidden>
+        <button id="backup" type="button" class="btn">Back up now</button>
+        <button id="restore" type="button" class="btn">Restore from file</button>
+        <input id="restore-file" name="restore-file" type="file" accept=".json,application/json" hidden>
+      </div>
+      <span id="status" class="pill" data-state="idle" role="status">Not connected</span>
+      <button id="connect" type="button" class="btn primary">Connect keyboard</button>
+    </div>
+  </header>
+
+  <nav id="tabs" class="tabs" aria-label="Sections" hidden>
+    <button type="button" class="tab" data-tab="lighting" aria-current="page">Lighting</button>
+    <button type="button" class="tab" data-tab="keys">Keys</button>
+    <button type="button" class="tab" data-tab="macros">Macros</button>
+  </nav>
+
+  <main>
+    <section id="welcome" class="card welcome">
+      <h2 id="welcome-title">Connect your keyboard to start</h2>
+      <ol class="steps">
+        <li>Plug the keyboard in with its USB cable and set its switch to USB (wired) mode.</li>
+        <li>Press <strong>Connect keyboard</strong> at the top right.</li>
+        <li>Pick <strong>ZUOYA GMK67 V2</strong> in the box that pops up, then press Connect.</li>
+      </ol>
+      <p class="muted">You only pick it once. Next time it connects by itself.</p>
+      <p class="muted">No GMK67 V2 here? <a href="?demo">Try the demo keyboard</a>.</p>
+    </section>
+
+    <section id="unsupported" class="card welcome" hidden>
+      <h2>Open this page in Chrome or Edge</h2>
+      <p>This browser cannot talk to keyboards. Copy this address into Chrome or Edge:</p>
+      <p><code id="page-address">https://keytint.parsanaji.com</code></p>
+      <p class="muted">Just looking? <a href="?demo">Try the demo keyboard</a>.</p>
+    </section>
+
+    <section id="panel-lighting" hidden></section>
+    <section id="panel-keys" hidden></section>
+    <section id="panel-macros" hidden></section>
+  </main>
+
+  <footer class="foot muted">
+    <p>Your settings stay between this browser and your keyboard. <a href="https://github.com/parsanaji/keytint">Source on GitHub</a></p>
+  </footer>
+
+  <dialog id="restore-dialog" class="card dialog" aria-labelledby="restore-title">
+    <h2 id="restore-title">Restore this backup?</h2>
+    <p id="restore-text"></p>
+    <p id="restore-note" class="muted"></p>
+    <div class="dialog-actions">
+      <button id="restore-cancel" type="button" class="btn">Cancel</button>
+      <button id="restore-go" type="button" class="btn primary">Restore</button>
+    </div>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" data-show="false"></div>
+</body>
+</html>
